@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="declaration-document">
+  <header class="declaration-header">
+    <h1>{{ .Title }}</h1>
+    <div class="declaration-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format "2 СЏРЅРІР°СЂСЏ 2006" }}
+      </time>
+      <div class="document-status">Р”РµР№СЃС‚РІСѓСЋС‰РёР№ РґРѕРєСѓРјРµРЅС‚</div>
+    </div>
+  </header>
+Режим вывода команд на экран (ECHO) отключен.
+  <div class="declaration-notice">
+    <p><strong>РЈРІРµРґРѕРјР»РµРЅРёРµ:</strong> РќР°СЃС‚РѕСЏС‰РёР№ РґРѕРєСѓРјРµРЅС‚ РёРјРµРµС‚ СЋСЂРёРґРёС‡РµСЃРєСѓСЋ СЃРёР»Сѓ.</p>
+  </div>
+Режим вывода команд на экран (ECHO) отключен.
+  <div class="declaration-content">
+    {{ .Content }}
+  </div>
+Режим вывода команд на экран (ECHO) отключен.
+  <footer class="declaration-footer">
+    <div class="download-links">
+      <a href="/documents/declaration.pdf" download>рџ“„ РЎРєР°С‡Р°С‚СЊ PDF</a>
+      <a href="#" onclick="window.print(^)">рџ–ЁпёЏ РџРµС‡Р°С‚СЊ</a>
+    </div>
+  </footer>
+</article>
+{{ end }}

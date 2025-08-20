@@ -1,0 +1,84 @@
+baseURL = 'https://lookfree.su/'
+languageCode = 'ru-ru'
+defaultContentLanguage = 'ru'
+title = 'Публичный ресурс Живого Человека @владимира:'
+theme = 'ananke'
+
+# Основные настройки
+enableRobotsTXT = true
+enableGitInfo = true
+enableEmoji = true
+hasCJKLanguage = false
+paginate = 10
+summaryLength = 70
+
+# URL настройки
+[permalinks]
+  posts = "/posts/:year/:month/:slug/"
+  declaration = "/declaration/:slug/"
+
+# SEO настройки
+[params]
+  description = "Публичный ресурс Живого Человека @владимира: - декларация, статьи и материалы о правах человека"
+  keywords = "живой человек, декларация, права человека, vladimir, lookfree"
+  author = "@владимир:"
+  author_name = "@владимир:"
+  site_description = "Публичный ресурс о правах живого человека"
+  declaration_date = "2025-01-21"
+  declaration_version = "1.0"
+  contact_notice = "Обращения принимаются согласно условиям декларации"
+  schema_type = "PersonalWebsite"
+
+  # Open Graph
+  images = ["/images/og-image.jpg"]
+  locale = "ru_RU"
+  site_name = "Публичный ресурс Живого Человека @владимира:"
+
+# Меню
+[menu]
+  [[menu.main]]
+    name = "Главная"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "Декларация"
+    url = "/declaration/"
+    weight = 20
+  [[menu.main]]
+    name = "Обновления"
+    url = "/declaration/updates/"
+    weight = 25
+  [[menu.main]]
+    name = "Записи"
+    url = "/posts/"
+    weight = 30
+  [[menu.main]]
+    name = "О человеке"
+    url = "/about/"
+    weight = 40
+
+  [[menu.footer]]
+    name = "Условия мены"
+    url = "/declaration/documents/conditions/"
+    weight = 10
+  [[menu.footer]]
+    name = "Уведомления"
+    url = "/declaration/documents/notices/"
+    weight = 20
+
+# Настройки безопасности
+[security]
+  enableInlineShortcodes = false
+  [security.exec]
+    allow = ['dart-sass-embedded$', 'go$', 'npx$', 'postcss$']
+  [security.funcs]
+    getenv = ['HUGO_', 'CI$']
+  [security.http]
+    methods = ['(?i)GET|POST']
+    urls = ['.*']
+
+# Таксономии
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  author = "authors"

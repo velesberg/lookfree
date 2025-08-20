@@ -1,0 +1,38 @@
+/* Стили для декларации */
+.declaration-document {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Times New Roman', serif;
+}
+
+.declaration-header {
+  text-align: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.declaration-notice {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+}
+
+.declaration-content {
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.declaration-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ccc;
+  text-align: center;
+}
+
+@media print {
+  .declaration-footer { display: none; }
+}
