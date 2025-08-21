@@ -1,0 +1,366 @@
+<!-- layouts/declaration/documents.html -->
+{{ define "main" }}
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px; margin: 2rem auto;">
+    <article class="documents-container">
+      <!-- Заголовок страницы -->
+      <header class="documents-header">
+        <div class="header-icon">📚</div>
+        <h1>{{ .Title }}</h1>
+        {{ if .Description }}
+        <p class="documents-description">{{ .Description }}</p>
+        {{ end }}
+      </header>
+      
+      <!-- Основное содержимое -->
+      <div class="documents-content">
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+/* Стили для страницы документов */
+.documents-container {
+  background: 
+    radial-gradient(ellipse at top, rgba(191, 149, 63, 0.08) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(20, 31, 49, 0.95) 100%);
+  border-radius: 20px;
+  padding: 4rem;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 100px rgba(191, 149, 63, 0.1);
+  border: 3px double #bf953f;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Декоративный паттерн */
+.documents-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 150px,
+      rgba(191, 149, 63, 0.02) 150px,
+      rgba(191, 149, 63, 0.02) 300px
+    );
+  pointer-events: none;
+}
+
+/* Заголовок */
+.documents-header {
+  text-align: center;
+  border-bottom: 3px double #bf953f;
+  padding-bottom: 3rem;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.header-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 5px 15px rgba(191, 149, 63, 0.4));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.documents-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin: 0 0 1.5rem 0;
+  background: linear-gradient(
+    135deg,
+    #b38728 0%,
+    #fcf6ba 30%,
+    #bf953f 50%,
+    #fcf6ba 70%,
+    #b38728 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShine 8s linear infinite;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+@keyframes goldShine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.documents-description {
+  color: #fcf6ba;
+  font-size: 1.3rem;
+  font-style: italic;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Декоративный элемент после заголовка */
+.documents-header::after {
+  content: '⚖ ◆ ⚖ ◆ ⚖';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  padding: 0 2rem;
+  color: #bf953f;
+  font-size: 1rem;
+  letter-spacing: 0.5em;
+}
+
+/* Контент */
+.documents-content {
+  position: relative;
+  z-index: 1;
+}
+
+.documents-content h2 {
+  color: #bf953f;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin: 3rem 0 2rem 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(191, 149, 63, 0.3);
+}
+
+.documents-content > p {
+  color: #fef3c7;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  text-align: center;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+/* КРАСИВЫЕ КНОПКИ ДОКУМЕНТОВ */
+.documents-content h3 {
+  background: 
+    linear-gradient(135deg, rgba(191, 149, 63, 0.1) 0%, rgba(191, 149, 63, 0.05) 100%),
+    linear-gradient(135deg, rgba(10, 14, 26, 0.7) 0%, rgba(10, 14, 26, 0.5) 100%);
+  border: 2px solid #bf953f;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(191, 149, 63, 0.2);
+}
+
+/* Эффект свечения при наведении */
+.documents-content h3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(191, 149, 63, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.documents-content h3:hover::before {
+  left: 100%;
+}
+
+.documents-content h3:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 15px 40px rgba(191, 149, 63, 0.3),
+    0 0 60px rgba(191, 149, 63, 0.2),
+    inset 0 1px 0 rgba(191, 149, 63, 0.4);
+  background: 
+    linear-gradient(135deg, rgba(191, 149, 63, 0.2) 0%, rgba(191, 149, 63, 0.1) 100%),
+    linear-gradient(135deg, rgba(10, 14, 26, 0.8) 0%, rgba(10, 14, 26, 0.6) 100%);
+  border-color: #fcf6ba;
+}
+
+/* Ссылки в кнопках */
+.documents-content h3 a {
+  color: #fcf6ba !important;
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.documents-content h3:hover a {
+  color: #bf953f !important;
+  text-shadow: 
+    0 0 20px rgba(191, 149, 63, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Декоративные уголки для кнопок */
+.documents-content h3::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-top: 2px solid #bf953f;
+  border-right: 2px solid #bf953f;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.documents-content h3:hover::after {
+  top: 5px;
+  right: 5px;
+  opacity: 1;
+}
+
+/* Описания под кнопками */
+.documents-content h3 + p {
+  text-align: center;
+  color: #fcf6ba;
+  font-style: italic;
+  margin: -1rem auto 3rem auto;
+  max-width: 600px;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Разделитель */
+.documents-content hr {
+  margin: 4rem auto;
+  width: 300px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #bf953f 20%,
+    #fcf6ba 50%,
+    #bf953f 80%,
+    transparent
+  );
+  border: none;
+  position: relative;
+}
+
+.documents-content hr::after {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  color: #bf953f;
+  padding: 0 1rem;
+  font-size: 1.5rem;
+}
+
+/* Финальный текст */
+.documents-content > p:last-child {
+  font-style: italic;
+  color: #fcf6ba;
+  text-align: center;
+  margin: 3rem 0 0 0;
+  padding: 1.5rem;
+  background: rgba(191, 149, 63, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(191, 149, 63, 0.2);
+}
+
+/* Анимация появления элементов */
+.documents-content > * {
+  animation: fadeInUp 0.8s ease-out;
+  animation-fill-mode: both;
+}
+
+.documents-content > *:nth-child(1) { animation-delay: 0.1s; }
+.documents-content > *:nth-child(2) { animation-delay: 0.2s; }
+.documents-content > *:nth-child(3) { animation-delay: 0.3s; }
+.documents-content > *:nth-child(4) { animation-delay: 0.4s; }
+.documents-content > *:nth-child(5) { animation-delay: 0.5s; }
+.documents-content > *:nth-child(6) { animation-delay: 0.6s; }
+.documents-content > *:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .documents-container {
+    padding: 3rem 2rem;
+  }
+  
+  .documents-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .header-icon {
+    font-size: 3rem;
+  }
+  
+  .documents-content h3 {
+    padding: 1.5rem 2rem;
+  }
+  
+  .documents-content h3 a {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .documents-container {
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+  }
+  
+  .documents-header h1 {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+  
+  .documents-content h3 {
+    padding: 1.2rem 1.5rem;
+    border-radius: 15px;
+  }
+  
+  .documents-content h3 a {
+    font-size: 1.1rem;
+  }
+}
+</style>
+{{ end }}

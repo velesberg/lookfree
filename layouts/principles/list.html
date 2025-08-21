@@ -1,0 +1,171 @@
+{{ define "main" }}
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px; margin: 2rem auto;">
+    <article class="principles-container">
+      <!-- Заголовок страницы -->
+      <header class="principles-header">
+        <h1>Основополагающие принципы</h1>
+      </header>
+      
+      <!-- Основное содержимое -->
+      <div class="principles-content">
+        {{ .Content }}
+      </div>
+      
+      <!-- Список подстраниц, если есть -->
+      {{ if .Pages }}
+      <section class="principles-pages">
+        <h2>Дополнительные материалы</h2>
+        <div class="pages-list">
+          {{ range .Pages }}
+          <article class="page-card">
+            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            {{ if .Description }}
+            <p>{{ .Description }}</p>
+            {{ end }}
+          </article>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </article>
+  </div>
+</div>
+
+<style>
+/* Используем те же стили, что и в single.html */
+.principles-container {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(20, 31, 49, 0.9) 100%);
+  border-radius: var(--border-radius);
+  padding: 4rem;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(191, 149, 63, 0.2);
+}
+
+.principles-header {
+  text-align: center;
+  border-bottom: 3px double var(--gold-mid);
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.principles-header::after {
+  content: '⚖ ◆ ⚖';
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  padding: 0 1.5rem;
+  color: var(--gold-mid);
+  font-size: 1.2rem;
+}
+
+.principles-header h1 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.principles-description {
+  color: var(--text-gray);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.principles-content h2 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 2.5rem 0 1.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(191, 149, 63, 0.3);
+}
+
+.principles-content h3 {
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem 0;
+}
+
+.principles-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 1.5rem 0;
+}
+
+/* Список подстраниц */
+.principles-pages {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(191, 149, 63, 0.2);
+}
+
+.principles-pages h2 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.pages-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-card {
+  background: rgba(10, 14, 26, 0.5);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-left-width: 3px;
+  border-left-color: var(--gold-mid);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.page-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+  background: rgba(191, 149, 63, 0.05);
+}
+
+.page-card h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.page-card h3 a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.page-card h3 a:hover {
+  color: var(--gold-mid);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .principles-container {
+    padding: 2.5rem 2rem;
+  }
+  
+  .principles-header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .principles-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .principles-header h1 {
+    font-size: 1.8rem;
+  }
+}
+</style>
+{{ end }}

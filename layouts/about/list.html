@@ -1,0 +1,212 @@
+{{ define "main" }}
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px; margin: 2rem auto;">
+    <article class="about-container">
+      <!-- Заголовок страницы -->
+      <header class="about-header">
+        <h1>Об авторе этого ресурса и декларации</h1>
+      </header>
+      
+      <!-- Основное содержимое -->
+      <div class="about-content">
+        {{ .Content }}
+      </div>
+      
+      <!-- Список подстраниц, если есть -->
+      {{ if .Pages }}
+      <section class="about-pages">
+        <h2>Дополнительные материалы</h2>
+        <div class="pages-list">
+          {{ range .Pages }}
+          <article class="page-card">
+            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            {{ if .Description }}
+            <p>{{ .Description }}</p>
+            {{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "2 января 2006" }}
+            </time>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </article>
+  </div>
+</div>
+
+<style>
+/* Используем те же стили, что и в single.html */
+.about-container {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(20, 31, 49, 0.9) 100%);
+  border-radius: var(--border-radius);
+  padding: 4rem;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(191, 149, 63, 0.2);
+  position: relative;
+}
+
+.about-header {
+  text-align: center;
+  border-bottom: 2px solid var(--gold-mid);
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.about-header::after {
+  content: '👤';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  padding: 0 1rem;
+  font-size: 1.5rem;
+}
+
+.about-header h1 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about-description {
+  color: var(--text-gray);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.about-content {
+  margin-bottom: 3rem;
+}
+
+.about-content h2 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 2rem 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(191, 149, 63, 0.3);
+}
+
+.about-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 1.5rem 0;
+}
+
+.about-content ul {
+  margin: 1.5rem 0;
+  padding-left: 2rem;
+}
+
+.about-content li {
+  color: var(--text-light);
+  margin: 1rem 0;
+  line-height: 1.8;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.about-content li::before {
+  content: '⚖';
+  position: absolute;
+  left: -1.5rem;
+  color: var(--gold-mid);
+  font-size: 1rem;
+}
+
+/* Список подстраниц */
+.about-pages {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(191, 149, 63, 0.2);
+}
+
+.about-pages h2 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.pages-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-card {
+  background: rgba(10, 14, 26, 0.5);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-left-width: 3px;
+  border-left-color: var(--gold-mid);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.page-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+  background: rgba(191, 149, 63, 0.05);
+}
+
+.page-card h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.page-card h3 a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.page-card h3 a:hover {
+  color: var(--gold-mid);
+}
+
+.page-card p {
+  color: var(--text-light);
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+.page-card time {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 2.5rem 2rem;
+  }
+  
+  .about-header h1 {
+    font-size: 2rem;
+  }
+  
+  .about-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .about-header h1 {
+    font-size: 1.8rem;
+  }
+}
+</style>
+{{ end }}

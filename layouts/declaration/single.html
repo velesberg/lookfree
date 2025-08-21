@@ -1,28 +1,140 @@
 {{ define "main" }}
-<article class="declaration-document">
-  <header class="declaration-header">
-    <h1>{{ .Title }}</h1>
-    <div class="declaration-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">
-        {{ .Date.Format "2 января 2006" }}
-      </time>
-      <div class="document-status">Действующий документ</div>
-    </div>
-  </header>
-����� ������ ������ �� ����� (ECHO) ��������.
-  <div class="declaration-notice">
-    <p><strong>Уведомление:</strong> Настоящий документ имеет юридическую силу.</p>
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px;">
+    <article class="declaration-document" style="width: 100%;">
+      <!-- Заголовок документа -->
+      <header class="declaration-header">
+        <h1>{{ .Title }}</h1>
+        <div class="declaration-meta">
+          {{ if .Params.natural_date }}
+          <div class="natural-date">
+            {{ .Params.natural_date | safeHTML }}
+          </div>
+          </time>
+          {{ end }}
+          <div class="document-status">
+            ✔ {{ .Params.status | default "Действующий документ" }}
+          </div>
+        </div>
+      </header>
+      
+      <!-- Уведомление -->
+      <div class="declaration-notice">
+        <p><strong>⚖️ Важно:</strong> Настоящий документ имеет правовую силу согласно естественному праву и опубликован в соответствии с принципами открытости и прозрачности.</p>
+      </div>
+      
+      <!-- Основное содержимое -->
+      <div class="declaration-content" id="declarationContent">
+        {{ .Content }}
+      </div>
+      
+      <!-- Информация об авторе -->
+      <div class="author-info">
+        <h3>Об авторе</h3>
+        <p><strong>{{ .Params.author | default "Живой Человек @владимир:" }}</strong></p>
+        <p>Координаты: {{ .Params.coordinates | default "земля на континенте Евразия, земля на континенте Евразия, в точке с координатами пятьдесят пять градусов, тридцать шесть минут двадцать четыре секунды северной широты и тридцать семь градусов, сорок три минуты пятьдесят восемь секунд восточной долготы (55°36′24″ северной широты, 37°43′58″ восточной долготы.), определённой естественным образом по положению Солнца, звёзд и местных ориентиров." }}</p>
+        <p>Число составления: {{ .Params.original_date | default "двадцать первое число июня, лета две тысячи двадцать пятого по естественному счёту времени (в обиходном исчислении — 2025) и по местному солнечному времени и первого червича семь тысяч пятьсот двадцать восьмое лето по Родовому летоисчислению." }}</p>
+      </div>
+      
+      <!-- Футер документа -->
+      <footer class="declaration-footer">
+        
+        <div class="canonical-link">
+          <strong>Постоянная ссылка:</strong> 
+          <code id="canonicalUrl">{{ .Permalink }}</code>
+          <button onclick="copyToClipboard()" class="copy-btn">📋 Копировать</button>
+        </div>
+        
+        <!-- Дата обновления -->
+        <div class="document-stats">
+          <span id="lastUpdated">Обновлено: {{ .Lastmod.Format "числа двадцать первого августа лета две тысячи двадцать пятого" }}</span>
+        </div>
+      </footer>
+    </article>
   </div>
-����� ������ ������ �� ����� (ECHO) ��������.
-  <div class="declaration-content">
-    {{ .Content }}
-  </div>
-����� ������ ������ �� ����� (ECHO) ��������.
-  <footer class="declaration-footer">
-    <div class="download-links">
-      <a href="/documents/declaration.pdf" download>📄 Скачать PDF</a>
-      <a href="#" onclick="window.print(^)">🖨️ Печать</a>
-    </div>
-  </footer>
-</article>
+</div>
+
+<!-- Минимальный JavaScript для базовой функциональности -->
+<script>
+// Копирование URL в буфер обмена
+function copyToClipboard() {
+  const url = document.getElementById("canonicalUrl").textContent;
+  navigator.clipboard.writeText(url).then(function() {
+    const btn = document.querySelector(".copy-btn");
+    const originalText = btn.textContent;
+    btn.textContent = "✔ Скопировано!";
+    btn.style.background = "#10b981";
+    btn.style.color = "white";
+    
+    setTimeout(function() {
+      btn.textContent = originalText;
+      btn.style.background = "";
+      btn.style.color = "";
+    }, 2000);
+  });
+}
+
+// Поделиться документом
+function shareDocument() {
+  const title = document.querySelector("h1").textContent;
+  const url = window.location.href;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: title,
+      text: "Публичная декларация живого человека",
+      url: url
+    });
+  } else {
+    // Fallback - копируем ссылку
+    copyToClipboard();
+    alert("Ссылка скопирована в буфер обмена!");
+  }
+}
+</script>
+
+<style>
+/* Стили для кнопки копирования */
+.copy-btn {
+  margin-left: 1rem;
+  padding: 0.3rem 0.8rem;
+  background: var(--background);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.copy-btn:hover {
+  background: var(--gold-mid);
+  color: var(--primary-dark);
+  border-color: var(--gold-mid);
+}
+
+/* Информация об авторе */
+.author-info {
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.05) 0%, rgba(191, 149, 63, 0.02) 100%);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin: 3rem 0;
+  border: 1px solid rgba(191, 149, 63, 0.2);
+}
+
+.author-info h3 {
+  margin-top: 0;
+  color: var(--gold-mid);
+}
+
+/* Статистика документа */
+.document-stats {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  text-align: center;
+}
+</style>
 {{ end }}

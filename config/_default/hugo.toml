@@ -1,84 +1,113 @@
 baseURL = 'https://lookfree.su/'
-languageCode = 'ru-ru'
-defaultContentLanguage = 'ru'
-title = 'Публичный ресурс Живого Человека @владимира:'
+languageCode = 'ru-RU'
+title = 'Живое Наследие Рода'
 theme = 'ananke'
 
-# Основные настройки
-enableRobotsTXT = true
-enableGitInfo = true
-enableEmoji = true
-hasCJKLanguage = false
-paginate = 10
-summaryLength = 70
-
-# URL настройки
-[permalinks]
-  posts = "/posts/:year/:month/:slug/"
-  declaration = "/declaration/:slug/"
-
-# SEO настройки
 [params]
-  description = "Публичный ресурс Живого Человека @владимира: - декларация, статьи и материалы о правах человека"
-  keywords = "живой человек, декларация, права человека, vladimir, lookfree"
-  author = "@владимир:"
-  author_name = "@владимир:"
-  site_description = "Публичный ресурс о правах живого человека"
-  declaration_date = "2025-01-21"
-  declaration_version = "1.0"
-  contact_notice = "Обращения принимаются согласно условиям декларации"
-  schema_type = "PersonalWebsite"
+  description = "Официальные документы и декларации о естественных правах человека"
+  favicon = ""
+  site_logo = ""
+  featured_image = ""
+  recent_posts_number = 5
+  show_reading_time = false
+  custom_css = ["css/custom.css"]
+  
+  # Отключаем ненужные функции Ananke
+  env = "production"
+  disableKinds = ["RSS", "sitemap"]
+  
+  # Цветовая схема
+  background_color_class = "bg-black"
+  body_classes = "sans-serif bg-near-black"
 
-  # Open Graph
-  images = ["/images/og-image.jpg"]
-  locale = "ru_RU"
-  site_name = "Публичный ресурс Живого Человека @владимира:"
-
-# Меню
 [menu]
   [[menu.main]]
-    name = "Главная"
-    url = "/"
-    weight = 10
-  [[menu.main]]
+    identifier = "declaration"
     name = "Декларация"
     url = "/declaration/"
-    weight = 20
+    weight = 1
+    
   [[menu.main]]
-    name = "Обновления"
-    url = "/declaration/updates/"
-    weight = 25
+    identifier = "principles"
+    name = "Принципы"
+    url = "/principles/"
+    weight = 2
+    
   [[menu.main]]
+    identifier = "zapiski"
     name = "Записи"
-    url = "/posts/"
-    weight = 30
+    url = "/zapiski/"
+    weight = 3
+    
   [[menu.main]]
-    name = "О человеке"
+    identifier = "about"
+    name = "Об авторе"
     url = "/about/"
-    weight = 40
+    weight = 4
 
-  [[menu.footer]]
-    name = "Условия мены"
-    url = "/declaration/documents/conditions/"
-    weight = 10
-  [[menu.footer]]
-    name = "Уведомления"
-    url = "/declaration/documents/notices/"
-    weight = 20
+# Минификация для продакшена
+[minify]
+  disableCSS = false
+  disableHTML = false
+  disableJS = false
+  disableJSON = false
+  disableSVG = false
+  disableXML = false
+  minifyOutput = true
+  
+  [minify.tdewolff]
+    [minify.tdewolff.css]
+      keepCSS2 = true
+      precision = 0
+    [minify.tdewolff.html]
+      keepConditionalComments = false
+      keepDefaultAttrVals = false
+      keepDocumentTags = true
+      keepEndTags = true
+      keepQuotes = false
+      keepWhitespace = false
+    [minify.tdewolff.js]
+      keepVarNames = false
+      precision = 0
+    [minify.tdewolff.json]
+      keepNumbers = false
+      precision = 0
+    [minify.tdewolff.svg]
+      keepComments = false
+      precision = 0
+    [minify.tdewolff.xml]
+      keepWhitespace = false
 
-# Настройки безопасности
-[security]
-  enableInlineShortcodes = false
-  [security.exec]
-    allow = ['dart-sass-embedded$', 'go$', 'npx$', 'postcss$']
-  [security.funcs]
-    getenv = ['HUGO_', 'CI$']
-  [security.http]
-    methods = ['(?i)GET|POST']
-    urls = ['.*']
+# Настройки маркдауна
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = false
+    hl_Lines = ""
+    lineAnchors = ""
+    lineNoStart = 1
+    lineNos = false
+    lineNumbersInTable = true
+    noClasses = true
+    style = "monokai"
+    tabWidth = 4
 
-# Таксономии
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-  author = "authors"
+# Добавьте эти строки в ваш существующий hugo.toml
+[mediaTypes]
+  [mediaTypes."text/css"]
+    suffixes = ["css"]
+
+[outputFormats]
+  [outputFormats.CSS]
+    mediaType = "text/css"
+    isPlainText = true
+    isText = true
+
+# Если у вас есть раздел [outputs], убедитесь что CSS включен
+[outputs]
+  home = ["HTML", "CSS"]
+  page = ["HTML", "CSS"]

@@ -1,0 +1,304 @@
+{{ define "main" }}
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px; margin: 2rem auto;">
+    <article class="declaration-intro">
+      <div class="declaration-intro-content">
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+/* Стили для страницы декларации */
+.declaration-intro {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(20, 31, 49, 0.9) 100%);
+  border-radius: var(--border-radius);
+  padding: 4rem;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(191, 149, 63, 0.2);
+  text-align: center;
+}
+
+.declaration-intro-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Главный заголовок */
+.declaration-intro-content > p:first-child strong {
+  display: block;
+  font-size: 3rem;
+  font-family: var(--font-display);
+  color: var(--gold-mid);
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+/* Цитата */
+.declaration-intro-content > p:nth-child(2) {
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  font-style: italic;
+  font-family: var(--font-display);
+  margin: 2rem 0 3rem 0;
+  padding: 0 2rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Заголовок "Священные Своды" */
+.declaration-intro-content p strong:nth-of-type(2) {
+  display: block;
+  font-size: 2rem;
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  margin: 3rem 0 2rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(191, 149, 63, 0.3);
+  text-align: center;
+}
+
+/* Заголовки разделов */
+.declaration-intro-content p strong:nth-of-type(3),
+.declaration-intro-content p strong:nth-of-type(4),
+.declaration-intro-content p strong:nth-of-type(5) {
+  display: block;
+  background: rgba(10, 14, 26, 0.5);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem auto 0.5rem auto;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-align: left;
+  max-width: 600px;
+  transition: all 0.3s ease;
+}
+
+.declaration-intro-content p strong:nth-of-type(3):hover,
+.declaration-intro-content p strong:nth-of-type(4):hover,
+.declaration-intro-content p strong:nth-of-type(5):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+  border-color: var(--gold-mid);
+  background: rgba(191, 149, 63, 0.05);
+}
+
+/* Описания под заголовками */
+.declaration-intro-content p {
+  max-width: 600px;
+  margin: 0 auto 1rem auto;
+}
+
+.declaration-intro-content p:nth-of-type(4),
+.declaration-intro-content p:nth-of-type(5),
+.declaration-intro-content p:nth-of-type(6) {
+  margin-top: -0.3rem;
+  padding: 0 1.5rem 1rem 1.5rem;
+  text-align: left;
+  color: var(--text-gray);
+  font-size: 1rem;
+}
+
+/* Финальное уведомление */
+.declaration-intro-content > p:nth-last-child(2) {
+  font-style: italic;
+  color: var(--text-warm);
+  font-size: 0.95rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: rgba(191, 149, 63, 0.05);
+  border-radius: 8px;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Ссылка "Читать далее" */
+.declaration-intro-content > p:last-child {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.declaration-intro-content > p:last-child a {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--gradient-gold);
+  color: var(--primary-dark);
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.3);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.declaration-intro-content > p:last-child a:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(191, 149, 63, 0.4);
+}
+
+/* Раздел "Основные документы" */
+.declaration-intro-content h2 {
+  font-size: 2rem;
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  margin: 4rem 0 2rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(191, 149, 63, 0.3);
+  text-align: center;
+  position: relative;
+}
+
+.declaration-intro-content h2::after {
+  content: '◆ ◆ ◆';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  padding: 0 1rem;
+  color: var(--gold-mid);
+  font-size: 0.8rem;
+}
+
+/* Карточки документов */
+.declaration-intro-content h3 {
+  background: rgba(10, 14, 26, 0.5);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-left-width: 3px;
+  border-left-color: var(--gold-mid);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem auto;
+  max-width: 700px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Декоративный уголок */
+.declaration-intro-content h3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 40px 40px 0;
+  border-color: transparent var(--gold-mid) transparent transparent;
+  opacity: 0.2;
+  transition: all 0.3s ease;
+}
+
+.declaration-intro-content h3:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+  border-color: var(--gold-mid);
+  background: rgba(191, 149, 63, 0.05);
+}
+
+.declaration-intro-content h3:hover::before {
+  border-width: 0 50px 50px 0;
+  opacity: 0.3;
+}
+
+.declaration-intro-content h3 a {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  display: block;
+}
+
+.declaration-intro-content h3 a:hover {
+  color: var(--gold-mid);
+}
+
+/* Описания документов */
+.declaration-intro-content h3 + p {
+  margin-top: -1.2rem;
+  padding: 0 1.5rem 0 4.5rem;
+  text-align: left;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .declaration-intro {
+    padding: 2.5rem 2rem;
+  }
+  
+  .declaration-intro-content > p:first-child strong {
+    font-size: 2rem;
+  }
+  
+  .declaration-intro-content > p:nth-child(2) {
+    font-size: 1.1rem;
+    padding: 0 1rem;
+  }
+  
+  .declaration-intro-content h2 {
+    font-size: 1.5rem;
+  }
+  
+  .declaration-intro-content h3 {
+    margin: 1rem auto;
+    padding: 1.2rem;
+  }
+  
+  .declaration-intro-content h3 a {
+    font-size: 1.1rem;
+  }
+  
+  .declaration-intro-content h3:hover {
+    transform: translateX(5px);
+  }
+  
+  .declaration-intro-content h3 + p {
+    padding-left: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .declaration-intro {
+    padding: 2rem 1.5rem;
+  }
+  
+  .declaration-intro-content > p:first-child strong {
+    font-size: 1.8rem;
+  }
+  
+  .declaration-intro-content h3 {
+    padding: 1rem;
+  }
+  
+  .declaration-intro-content h3::before {
+    border-width: 0 30px 30px 0;
+  }
+  
+  .declaration-intro-content h3:hover {
+    transform: translateX(3px);
+  }
+}
+</style>
+{{ end }}

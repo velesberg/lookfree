@@ -1,0 +1,131 @@
+<!-- Локальные шрифты -->
+<style>
+  /* Playfair Display */
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('/fonts/PlayfairDisplay-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('/fonts/PlayfairDisplay-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  /* Lora */
+  @font-face {
+    font-family: 'Lora';
+    src: url('/fonts/Lora-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Lora';
+    src: url('/fonts/Lora-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  /* Inter */
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  </style>
+  
+  <!-- Основные кастомные стили -->
+  {{ $custom := resources.Get "css/custom.css" }}
+  {{ if $custom }}
+    {{ $customMin := $custom | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $customMin.Permalink }}" integrity="{{ $customMin.Data.Integrity }}">
+  {{ end }}
+  
+  <!-- JavaScript -->
+  {{ $mainJS := resources.Get "js/main.js" }}
+  {{ if $mainJS }}
+    {{ $jsMin := $mainJS | minify | fingerprint }}
+    <script src="{{ $jsMin.Permalink }}" integrity="{{ $jsMin.Data.Integrity }}" defer></script>
+  {{ end }}
+  
+  <!-- Критические исправления для Ananke темы -->
+  <style>
+    /* Убираем sticky header */
+    body > header,
+    .site-header {
+      position: relative !important;
+      top: auto !important;
+    }
+    
+    /* Уменьшаем размер заголовка */
+    header a[href="/"],
+    .site-title {
+      font-size: 1.8rem !important;
+    }
+    
+    /* Убираем белые фоны Ananke */
+    .bg-white,
+    .bg-near-white,
+    .bg-light-gray {
+      background: transparent !important;
+    }
+    
+    /* Корректируем отступы основного контента */
+    main {
+      margin-top: 2rem !important;
+      padding-top: 0 !important;
+    }
+    
+    /* Основной фон */
+    body {
+      background: #020617 !important;
+      padding-top: 0 !important;
+    }
+  </style>
+  
+  <!-- Мета-теги -->
+  <meta property="og:title" content="{{ .Title | default .Site.Title }}">
+  <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚖️</text></svg>">

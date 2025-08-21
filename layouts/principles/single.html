@@ -1,0 +1,253 @@
+{{ define "main" }}
+<div class="main-wrapper">
+  <div class="content-wrapper" style="width: 85%; max-width: 1600px; margin: 2rem auto;">
+    <article class="principles-container">
+      <!-- Заголовок страницы -->
+      <header class="principles-header">
+        <h1>{{ .Title }}</h1>
+        {{ if .Description }}
+        <p class="principles-description">{{ .Description }}</p>
+        {{ end }}
+      </header>
+      
+      <!-- Основное содержимое -->
+      <div class="principles-content">
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+/* Стили для страницы принципов */
+.principles-container {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(20, 31, 49, 0.9) 100%);
+  border-radius: var(--border-radius);
+  padding: 4rem;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(191, 149, 63, 0.2);
+  position: relative;
+}
+
+/* Декоративный узор */
+.principles-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 50px,
+      rgba(191, 149, 63, 0.02) 50px,
+      rgba(191, 149, 63, 0.02) 100px
+    );
+  pointer-events: none;
+  border-radius: var(--border-radius);
+}
+
+.principles-header {
+  text-align: center;
+  border-bottom: 3px double var(--gold-mid);
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+/* Декоративный элемент */
+.principles-header::after {
+  content: '⚖ ◆ ⚖';
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(20, 31, 49, 1) 100%);
+  padding: 0 1.5rem;
+  color: var(--gold-mid);
+  font-size: 1.2rem;
+  letter-spacing: 0.5em;
+}
+
+.principles-header h1 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #b38728 0%, #bf953f 50%, #fcf6ba 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.05em;
+}
+
+.principles-description {
+  color: var(--text-gray);
+  font-size: 1.2rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.principles-content {
+  position: relative;
+  z-index: 1;
+}
+
+.principles-content h1 {
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin: 3rem 0 1.5rem 0;
+  text-align: center;
+}
+
+.principles-content h2 {
+  color: var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 3rem 0 1.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(191, 149, 63, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.principles-content h3 {
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--gold-mid);
+}
+
+.principles-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 1.5rem 0;
+  text-align: justify;
+}
+
+.principles-content ul {
+  margin: 2rem 0;
+  padding-left: 2rem;
+}
+
+.principles-content li {
+  color: var(--text-light);
+  margin: 1.2rem 0;
+  line-height: 1.8;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+/* Золотые маркеры для списков */
+.principles-content ul li::before {
+  content: '⚖';
+  position: absolute;
+  left: -1.5rem;
+  color: var(--gold-mid);
+  font-size: 1rem;
+}
+
+.principles-content strong {
+  color: var(--gold-light);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(191, 149, 63, 0.2);
+}
+
+.principles-content em {
+  color: var(--text-warm);
+  font-style: italic;
+}
+
+/* Разделитель */
+.principles-content hr {
+  margin: 3rem auto;
+  width: 200px;
+  height: 1px;
+  background: var(--gradient-gold);
+  border: none;
+  opacity: 0.5;
+  box-shadow: 0 0 20px rgba(191, 149, 63, 0.3);
+}
+
+/* Финальное уведомление */
+.principles-content > p:last-child {
+  font-style: italic;
+  color: var(--text-warm);
+  text-align: center;
+  margin: 3rem 0 0 0;
+  padding: 1.5rem;
+  background: rgba(191, 149, 63, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(191, 149, 63, 0.2);
+}
+
+/* Анимация появления элементов */
+.principles-content > * {
+  animation: fadeInUp 0.8s ease-out;
+  animation-fill-mode: both;
+}
+
+.principles-content > *:nth-child(1) { animation-delay: 0.1s; }
+.principles-content > *:nth-child(2) { animation-delay: 0.2s; }
+.principles-content > *:nth-child(3) { animation-delay: 0.3s; }
+.principles-content > *:nth-child(4) { animation-delay: 0.4s; }
+.principles-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .principles-container {
+    padding: 2.5rem 2rem;
+  }
+  
+  .principles-header h1 {
+    font-size: 2rem;
+  }
+  
+  .principles-content h2 {
+    font-size: 1.5rem;
+  }
+  
+  .principles-content h3 {
+    font-size: 1.3rem;
+    padding-left: 0.5rem;
+  }
+  
+  .principles-content p {
+    font-size: 1rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .principles-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .principles-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .principles-header::after {
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+  }
+}
+</style>
+{{ end }}
